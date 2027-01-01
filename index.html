@@ -479,6 +479,7 @@ html[data-ios][data-skin=gradient] .top[data-t=ind] .btn{background:rgba(20,8,64
 html[data-ios] .skins img{aspect-ratio:.62;object-position:center}
 [data-skin=retro] .kr.ok i{background:var(--c)}[data-skin=ink][data-dark] .kr.ok i{filter:brightness(1.45)}
 html[data-ios][data-skin=classic] .cal>*{width:min(42px,100%);height:auto;min-height:0;aspect-ratio:1}html[data-ios][data-skin=classic] .cal.hdr>*{aspect-ratio:auto;height:20px}
+html[data-skin] .forb{font-size:12px;line-height:16px;margin:20px 2px 0;text-align:left;color:color-mix(in srgb,var(--ink) 74%,transparent)}html[data-skin=clean] .forb{color:var(--soft)}
 </style>
 </head>
 <body>
@@ -577,7 +578,7 @@ Hvert mål giver coins=Every goal earns coins
 Et nået mål giver 1 coin. Fra en streak på 3 giver det 2, og fra en streak på 7 giver det 3.=A goal reached earns 1 coin. From a streak of 3 it earns 2, and from a streak of 7 it earns 3.
 Pas på din streak=Look after your streak
 Glemmer du et mål, begynder dets streak forfra, og det giver 1 coin igen. Dine coins beholder du.=If you miss a goal, its streak starts over and it earns 1 coin again. You keep your coins.
-Brug dem i shoppen=Spend them in the shop
+Brug dem i shoppen=Spend them in the shop|Coins er ikke rigtige penge og kan ikke veksles. Du får ikke tingene i shoppen.=Coins aren’t real money and can’t be exchanged. You don’t receive the items in the shop.
 Vælg en ting, og skriv, hvor mange coins du bruger på den. Shoppen husker, hvad du har brugt på hver ting.=Pick an item and enter how many coins you’re spending. The shop remembers what you’ve spent on each one.
 Saml medaljer=Collect medals
 De er grå, indtil du vinder dem. Der er en ny hver måned, og nogle er hemmelige.=They’re grey until you win them. There’s a new one every month, and some are secret.
@@ -1087,7 +1088,7 @@ function vShop(){
  <p class="coach">Vælg det, du har købt eller vil købe, og skriv, hvor mange coins du bruger.</p>
  <div class="shelf">${S.items.map(w=>{const s=spent(w.id);return`<button class="item" data-a="item" data-v="${esc(w.id)}"><span class="ph">${pic(w)}</span><span class="bd"><b>${esc(w.name)}</b><span class="s">${s?`<b>${mt(s)}</b> brugt`:'Ingen brugt'}</span></span></button>`}).join('')}</div>
  <p style="margin-top:22px"><button class="btn" data-a="newitem">Tilføj en ting</button></p>
- ${S.spend.length?`<section><h2>Seneste køb</h2><ul class="list">${S.spend.slice(-8).reverse().map(buyRow).join('')}</ul></section>`:''}</div>`}
+ ${S.spend.length?`<section><h2>Seneste køb</h2><ul class="list">${S.spend.slice(-8).reverse().map(buyRow).join('')}</ul></section>`:''}${FORB}</div>`}
 const item=id=>S.items.find(w=>w.id===id);
 const buyRow=x=>`<li><span class="g"><b>${esc(x.name)}</b>${x.note?', '+esc(x.note):''}<br><small>${mt(x.amt)}, ${fmt(x.d,DMY)}</small></span><button class="x" data-a="refund" data-v="${esc(x.id)}" aria-label="Fortryd ${esc(x.name)}, ${mt(x.amt)}">Fortryd</button></li>`;
 
@@ -1142,7 +1143,8 @@ const HOW=[['bog','Du laver dine egne mål','Et mål kan være hver dag, hver an
  ['pose','Brug dem i shoppen','Vælg en ting, og skriv, hvor mange coins du bruger på den. Shoppen husker, hvad du har brugt på hver ting.'],
  ['medalje','Saml medaljer','De er grå, indtil du vinder dem. Der er en ny hver måned, og nogle er hemmelige.'],
  ['laas','Det er dit','Alt bliver på din telefon. Ingen andre kan se det.']];
-const how=()=>`<div class="how">${HOW.map(h=>`<div>${art(h[0])}<div class="tx"><h3>${h[1]}</h3><p>${h[2]}</p></div></div>`).join('')}</div>`;
+const FORB='<p class="forb">Coins er ikke rigtige penge og kan ikke veksles. Du får ikke tingene i shoppen.</p>';
+const how=()=>`<div class="how">${HOW.map(h=>`<div>${art(h[0])}<div class="tx"><h3>${h[1]}</h3><p>${h[2]}</p></div></div>`).join('')}</div>${FORB}`;
 function vStart(){
  const ios=/iP(hone|ad|od)/.test(navigator.userAgent),app=navigator.standalone||matchMedia('(display-mode:standalone)').matches,cs=Object.values(AREA).map(a=>a[1]);
  if(!S.step)return `<div class="hero"><div class="hd"><h1 class="big">Mål og coins</h1></div><svg viewBox="0 0 390 190" role="img" aria-label="Stabler af coins i seks farver">${pile([3,5,2,6,4,1,5].map((n,i)=>({cs:[...Array(n)].map((_,j)=>cs[(i*2+j)%6])})))}</svg></div><div class="pad">
