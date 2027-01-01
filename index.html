@@ -578,7 +578,7 @@ Hvert mål giver coins=Every goal earns coins
 Et nået mål giver 1 coin. Fra en streak på 3 giver det 2, og fra en streak på 7 giver det 3.=A goal reached earns 1 coin. From a streak of 3 it earns 2, and from a streak of 7 it earns 3.
 Pas på din streak=Look after your streak
 Glemmer du et mål, begynder dets streak forfra, og det giver 1 coin igen. Dine coins beholder du.=If you miss a goal, its streak starts over and it earns 1 coin again. You keep your coins.
-Brug dem i shoppen=Spend them in the shop|Coins er ikke rigtige penge og kan ikke veksles. Du får ikke tingene i shoppen.=Coins aren’t real money and can’t be exchanged. You don’t receive the items in the shop.
+Brug dem i shoppen=Spend them in the shop|Coins er ikke rigtige penge og kan ikke veksles. Tingene i shoppen er virtuelle.=Coins aren’t real money and can’t be exchanged. The items in the shop are virtual.
 Vælg en ting, og skriv, hvor mange coins du bruger på den. Shoppen husker, hvad du har brugt på hver ting.=Pick an item and enter how many coins you’re spending. The shop remembers what you’ve spent on each one.
 Saml medaljer=Collect medals
 De er grå, indtil du vinder dem. Der er en ny hver måned, og nogle er hemmelige.=They’re grey until you win them. There’s a new one every month, and some are secret.
@@ -1143,7 +1143,7 @@ const HOW=[['bog','Du laver dine egne mål','Et mål kan være hver dag, hver an
  ['pose','Brug dem i shoppen','Vælg en ting, og skriv, hvor mange coins du bruger på den. Shoppen husker, hvad du har brugt på hver ting.'],
  ['medalje','Saml medaljer','De er grå, indtil du vinder dem. Der er en ny hver måned, og nogle er hemmelige.'],
  ['laas','Det er dit','Alt bliver på din telefon. Ingen andre kan se det.']];
-const FORB='<p class="forb">Coins er ikke rigtige penge og kan ikke veksles. Du får ikke tingene i shoppen.</p>';
+const FORB='<p class="forb">Coins er ikke rigtige penge og kan ikke veksles. Tingene i shoppen er virtuelle.</p>';
 const how=()=>`<div class="how">${HOW.map(h=>`<div>${art(h[0])}<div class="tx"><h3>${h[1]}</h3><p>${h[2]}</p></div></div>`).join('')}</div>${FORB}`;
 function vStart(){
  const ios=/iP(hone|ad|od)/.test(navigator.userAgent),app=navigator.standalone||matchMedia('(display-mode:standalone)').matches,cs=Object.values(AREA).map(a=>a[1]);
